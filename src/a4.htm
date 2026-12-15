@@ -1,0 +1,20 @@
+<dialog id="batch" aria-labelledby="batchTitle">
+<div class="row"><h2 id="batchTitle">Montar folha A4</h2><button id="exitBatch" aria-label="Voltar ao editor">✕</button></div>
+<div id="sheetLayout">
+<section id="sheetTools">
+<label for="sourceCard">Escolha um cartão</label>
+<select id="sourceCard"></select>
+<button class="wide primary" id="appendCard">+ Adicionar à folha</button>
+<div class="pair"><div><label for="direction">Orientação</label><select id="direction"><option>Retrato</option><option>Paisagem</option></select></div><div><label for="edge">Margem</label><select id="edge"><option value="5">5 mm</option><option value="0">Sem margem</option><option value="10">1 cm</option></select></div></div>
+<button class="wide" id="arrange">Organizar automaticamente</button>
+<div id="selection"><strong id="selectedName"></strong>
+<div class="pair"><button id="duplicate">Duplicar</button><button id="removeCard">Remover</button></div></div>
+<p class="hint">Arraste para mover ou use as setas do teclado. A organização automática mantém os tamanhos originais.</p>
+<label><input type="checkbox" id="cutLines" style="width:auto" checked> Imprimir linhas de corte</label>
+<p id="batchError" role="alert"></p>
+<button class="wide primary" id="batchPrint">Imprimir / PDF</button>
+<p class="hint">Use A4, escala de 100% e margens “Nenhuma”. Desative cabeçalhos e rodapés.</p>
+<button class="link" id="clearBatch">Limpar folha</button>
+</section>
+<div id="stage"><div id="countCards"></div><div id="sheetArea"><div id="board"></div></div></div>
+</div></dialog>

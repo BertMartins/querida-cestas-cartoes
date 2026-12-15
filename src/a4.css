@@ -1,0 +1,21 @@
+
+#batch{width:min(1050px,96vw);max-height:96dvh;padding:20px}
+#sheetLayout{display:grid;grid-template-columns:310px 1fr;gap:22px;margin-top:12px}
+#sheetTools{min-width:0}#sheetTools label{margin-top:9px}
+#stage{background:#f8efec;border-radius:14px;display:flex;flex-direction:column;min-height:500px}
+#countCards{text-align:center;padding:12px;font-weight:600}
+#sheetArea{flex:1;position:relative}
+#board{position:absolute;inset:0;margin:auto;background:white;box-shadow:0 4px 16px #60302a22;touch-action:none;user-select:none}
+#board{inset:50% auto auto 50%;translate:-50% -50%}
+#board:before{content:'';position:absolute;inset:var(--edge);outline:1px dashed #e1cecb}
+#board .placed{outline:1px solid #c7b6b3}
+#board .placed.active{outline:2px solid var(--rose);z-index:2}
+#board .placed.invalid{outline:3px dashed #ce2323}
+#board .placed>*{pointer-events:none}
+#selection{border-block:1px solid var(--line);padding:13px 0;margin-top:14px}
+#selectedName{display:block;overflow-wrap:anywhere;margin-bottom:10px}
+#batchError{color:#ae203d;font-weight:600}
+#sheetTools .hint{line-height:1.4}
+@media screen and (max-width:740px){#sheetLayout{display:flex;flex-direction:column-reverse;gap:6px}#stage{min-height:0;height:40dvh}#batch{padding:12px}#sheetTools{padding-bottom:20px}}
+@media print{#batch{display:none!important}#printSheet.batch .placed{outline:0;box-shadow:inset 0 0 0 .1mm #aaa}#printSheet.batch .card:after{content:'';position:absolute;inset:0;border:.1mm solid #8886;z-index:5}}
+
