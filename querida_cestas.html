@@ -255,7 +255,12 @@ dialog{width:min(780px,94%);border:0;border-radius:20px;padding:24px;color:inher
 @media screen and (max-width:740px){#sheetLayout{display:flex;flex-direction:column-reverse;gap:6px}#stage{min-height:0;height:40dvh}#batch{padding:12px}#sheetTools{padding-bottom:20px}}
 @media print{#batch{display:none!important}#printSheet.batch .placed{outline:0;box-shadow:inset 0 0 0 .1mm #aaa}#printSheet.batch .card:after{content:'';position:absolute;inset:0;border:.1mm solid #8886;z-index:5}}
 
-</style><style id="pageStyle"></style></head><body><header><div class="brand"><span class="basket"><img id="brand" alt=""></span>Querida Cestas</div><span id="status" role="status"></span>
+</style><style id="pageStyle"></style><link rel="icon" type="image/png" sizes="32x32" href="icons/icon-32.png">
+<link rel="apple-touch-icon" sizes="180x180" href="icons/icon-180.png">
+<link rel="manifest" href="site.webmanifest">
+<meta name="theme-color" content="#a43b56">
+<meta name="apple-mobile-web-app-title" content="Querida Cestas">
+</head><body><header><div class="brand"><span class="basket"><img id="brand" alt=""></span>Querida Cestas</div><span id="status" role="status"></span>
 <button onclick="library()" data-icon="folder">Meus modelos</button><button onclick="save()" data-icon="bookmark">Salvar modelo</button><button class="primary" onclick="step(3)" data-icon="print">Imprimir / PDF</button></header>
 <main><aside><nav><button data-step="1" data-icon="pen">Mensagem</button><button data-step="2" data-icon="palette">Estilo</button><button data-step="3" data-icon="print">Impressão</button></nav>
 <section id="s1"><h2>Escreva seu cartão</h2>

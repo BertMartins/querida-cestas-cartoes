@@ -25,6 +25,10 @@ python src/a4.py
 
 Isso recria `querida_cestas.html`. Edite os arquivos em `src/` para que suas alterações sejam preservadas ao gerar o HTML novamente.
 
-## Fontes e identidade visual
+## Ícone do atalho
+
+Ao adicionar o site à tela inicial do celular, o navegador pode usar a logo da Querida Cestas como ícone. O projeto inclui ícones PNG em 32, 180, 192 e 512 pixels, um Apple Touch Icon e um manifesto web. Mantenha a pasta `icons/` e o arquivo `site.webmanifest` junto do HTML ao hospedar o site por HTTPS. Atalhos antigos podem precisar ser removidos e adicionados novamente para atualizar o ícone.
+
+## Créditos
 
 As fontes DM Sans e Great Vibes estão incorporadas para uso offline e suas licenças SIL Open Font License acompanham o projeto na pasta `licenses/`. A identidade visual e a logo pertencem à Querida Cestas.

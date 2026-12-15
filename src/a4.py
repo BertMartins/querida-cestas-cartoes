@@ -4,6 +4,12 @@ d=Path(__file__).resolve().parent
 target=d.parent/'querida_cestas.html'
 base=d/'base.html'
 s=base.read_text(encoding='utf8')
+s=s.replace('</head>', '''<link rel="icon" type="image/png" sizes="32x32" href="icons/icon-32.png">
+<link rel="apple-touch-icon" sizes="180x180" href="icons/icon-180.png">
+<link rel="manifest" href="site.webmanifest">
+<meta name="theme-color" content="#a43b56">
+<meta name="apple-mobile-web-app-title" content="Querida Cestas">
+</head>''')
 a=s.index('function makeCard(')
 b=s.index('function fitCard',a)
 card=s[a:b].replace('makeCard(w,h,unit){','makeCard(w,h,unit,p=project()){const model=p.model,f=p.fields;')
