@@ -1,0 +1,15 @@
+#photoList{display:flex;gap:10px;max-width:880px;margin:20px auto;overflow:auto;padding:4px}
+.photoThumb{display:flex;flex-direction:column;min-width:78px;padding:6px;font-size:12px}
+.photoThumb img{width:64px;height:58px;object-fit:cover;border-radius:5px}
+.photoThumb[aria-pressed=true]{outline:2px solid var(--rose);background:#fff0f2}
+#photoQuality{font-size:13px;line-height:1.5;color:#9b4720;background:#fff4df;padding:10px;border-radius:8px}
+.photoPage{width:21cm;height:29.7cm;position:relative;background:white;transform-origin:top left;flex-shrink:0}
+.photoPage .instant{outline:.1mm solid #aaa;outline-offset:-.1mm}
+.photoPaperWrap{overflow:hidden;background:#eee;padding:0}
+.homeTools{display:flex;gap:12px;justify-content:center;margin:26px 0}
+.orderRow{display:flex;gap:10px;align-items:center;border-top:1px solid var(--line);padding:14px 0}
+.orderRow>div{flex:1;min-width:0;overflow-wrap:anywhere}
+.orderRow .hint{margin:6px 0}
+@media print{#printSheet:has(.photoPage){height:auto!important;overflow:visible!important}.photoPage{break-after:page;page-break-after:always}.photoPage:last-child{break-after:auto;page-break-after:auto}}
+@media(max-width:700px){header{flex-wrap:wrap}main{height:auto}header button{font-size:11px}.orderRow{flex-wrap:wrap}.orderRow>div{flex-basis:100%}}
+

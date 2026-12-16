@@ -1,6 +1,7 @@
 ;(function(){
 const dlg=$('batch'),board=$('board'),area=$('sheetArea'),error=$('batchError')
 let cards=[],sources=[],selected=-1,zoom=1,move=null
+window.cardOrder={get:()=>({cards:JSON.parse(JSON.stringify(cards)),direction:$('direction').selectedIndex,edge:$('edge').value,cut:$('cutLines').checked}),load:value=>{cards=value.cards;selected=cards.length?0:-1;$('direction').selectedIndex=value.direction;$('edge').value=value.edge;$('cutLines').checked=value.cut;$('batchOpen').click()}}
 const mm=96/25.4,round=x=>Math.round(x*100)/100
 const paper=()=>$('direction').selectedIndex?[297,210]:[210,297]
 const margin=()=>+$('edge').value

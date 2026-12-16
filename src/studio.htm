@@ -19,10 +19,11 @@
 <section id="photos" hidden>
 <button class="link" onclick="screenView('home')">‹ Início</button>
 <h1>Criar polaroide</h1>
-<input hidden type="file" accept="image/*" id="upload">
-<button class="primary" id="choosePhoto">Escolher foto</button>
+<input hidden type="file" accept="image/*" multiple id="upload">
+<button class="primary" id="choosePhoto">Escolher fotos</button>
 <p class="hint">A foto fica só neste dispositivo.</p>
 <div id="photoError" role="alert"></div>
+<div id="photoList" aria-label="Fotos do pedido"></div>
 <div id="photoPanel" hidden>
 <div id="photoStage"><div id="photoPreview"></div></div>
 <div class="photoForm">
@@ -32,7 +33,14 @@
 <div class="row"><label for="zoomPhoto">Zoom</label><button class="link" id="recenter">Centralizar</button></div>
 <input id="zoomPhoto" type="range" min="100" max="300" value="100">
 <p class="hint">Arraste a foto para ajustar o enquadramento.</p>
-<label for="copies">Cópias em uma folha A4</label><select id="copies"></select>
+<p id="photoQuality" role="status"></p>
+<label for="copies">Cópias desta foto</label><select id="copies"></select>
+<button class="link" id="deletePhoto">Remover esta foto</button>
+<details><summary>Usar o mesmo estilo em todas</summary><p class="hint">Aplica a moldura e o tamanho escolhidos às outras fotos. Cada legenda e enquadramento continua individual.</p><button id="applyPhotoStyle">Aplicar moldura e tamanho</button></details>
+<p id="photoTotal"></p>
+<button class="wide" id="photoSheet">Ver folhas prontas</button>
+<button class="wide" id="savePhotoOrder">Salvar pedido</button>
+<button class="wide" id="downloadPhoto">Baixar imagem desta foto</button>
 <button class="wide primary" id="printPhoto">Imprimir / PDF</button>
 <p class="hint">Use escala de 100% e margens “Nenhuma”. As linhas finas indicam onde cortar.</p>
 </div></div></section></div>
