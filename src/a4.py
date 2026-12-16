@@ -20,4 +20,10 @@ s=s.replace('<h2>Preparar impressão</h2>','<h2>Preparar impressão</h2><button 
 s=s.replace('</body>', '</body>').replace('</style><style id="pageStyle">',(d/'a4.css').read_text(encoding='utf8')+'</style><style id="pageStyle">')
 s=s.replace('<div id="printSheet">',(d/'a4.htm').read_text(encoding='utf8')+'<div id="printSheet">')
 s=s.replace('</script></body>', '\n'+(d/'a4.js').read_text(encoding='utf8')+'</script></body>')
+def studio(ext):
+    return (d / ('studio.'+ext)).read_text(encoding='utf8')
+s=s.replace('<body>', '<body data-view="home">'+studio('htm'))
+s=s.replace('<header>', '<header><button id="startOver" onclick="screenView(\'home\')">‹ Início</button>')
+s=s.replace('</style><style id="pageStyle">',studio('css')+'</style><style id="pageStyle">')
+s=s.replace('</script></body>', '\n'+studio('js')+'</script></body>')
 target.write_text(s,encoding='utf8')

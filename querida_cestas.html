@@ -255,12 +255,95 @@ dialog{width:min(780px,94%);border:0;border-radius:20px;padding:24px;color:inher
 @media screen and (max-width:740px){#sheetLayout{display:flex;flex-direction:column-reverse;gap:6px}#stage{min-height:0;height:40dvh}#batch{padding:12px}#sheetTools{padding-bottom:20px}}
 @media print{#batch{display:none!important}#printSheet.batch .placed{outline:0;box-shadow:inset 0 0 0 .1mm #aaa}#printSheet.batch .card:after{content:'';position:absolute;inset:0;border:.1mm solid #8886;z-index:5}}
 
+
+[hidden]{display:none!important}
+body[data-view]:not([data-view=editor])>header,body[data-view]:not([data-view=editor])>main,body[data-view=editor] #studio{display:none}
+#studio{text-align:center;min-height:100dvh;padding:5vh 18px;background:radial-gradient(ellipse at 50% 0,#fffdfa,#faecea)}
+#studio .brand{justify-content:center}
+#studio h1{font:normal clamp(29px,4vw,46px) Georgia;letter-spacing:-1.2px;margin:7vh 0 5vh}
+.choices{display:grid;grid-template-columns:1fr 1fr;gap:24px;max-width:740px;margin:auto}
+.choices button{display:flex;flex-direction:column;padding:12px 12px 26px;box-shadow:0 10px 32px #81403c0e;border-radius:22px;font-weight:400}
+.choices button:hover{transform:translateY(-5px);border-color:var(--rose)}
+.choices strong{font:28px Georgia;color:var(--rose);margin-top:10px}
+.sample{width:100%;height:230px;background:#f6e1dc;border-radius:14px;display:grid;place-items:center;overflow:hidden}
+#rightChoice .sample{background:#f1e8dc}
+.snapshot{display:block;width:136px;padding:9px 9px 2px;background:white;color:#a43b56;font-size:24px;transform:rotate(-8deg);box-shadow:0 8px 20px #65312633}
+.snapshot svg{display:block;width:100%}
+.sample .card{width:68%;aspect-ratio:10/7;transform:rotate(6deg);font:27px Caligrafia;color:#923749}
+[data-view=quantity] .choices button:first-child .sample{display:none}
+[data-view=quantity] .choices button:last-child .sample{display:none}
+[data-view=quantity] .choices button{padding:32px 12px}
+#backHome{margin-top:24px}
+#photos h1{margin:10px 0 18px;font-size:32px}
+#photoPanel{display:grid;max-width:880px;margin:22px auto;grid-template-columns:1.2fr 1fr;background:white;overflow:hidden;border-radius:20px;border:1px solid var(--line)}
+.photoForm{text-align:left;padding:12px 26px}
+#photoStage{display:grid;place-items:center;background:#eadbd5;min-width:0;padding:22px}
+#photoPreview{width:min(100%,325px);box-shadow:0 10px 22px #613c3433}
+.instant{container-type:inline-size;position:relative;overflow:hidden;background:white;color:#513932}
+.crop{position:absolute;inset:5cqw 5cqw auto;height:90cqw;overflow:hidden;touch-action:none;cursor:grab}
+.crop img{position:absolute;pointer-events:none;user-select:none;max-width:none}
+.note{position:absolute;inset:96cqw 4cqw 1cqw;display:grid;place-items:center;text-align:center;overflow-wrap:anywhere;font:italic 6cqw/1.07 Georgia}
+.frame1{background:#ffdae2;color:#92314f}
+.frame2{background:#f8e9cd}.frame2 img{filter:sepia(.48)}
+.frame3{background:#242023;color:white}.frame3 img{filter:grayscale(1)}
+#photoError{color:var(--rose)}
+#printSheet .instant{outline:.12mm solid #aaa;outline-offset:-.12mm}
+@media(max-width:700px){
+#studio{padding:20px 16px}#studio h1{margin:28px 0}.choices{grid-template-columns:1fr;gap:14px}
+.choices button{display:grid;grid-template-columns:40% 1fr;grid-template-rows:1fr 1fr;padding:10px;text-align:left;column-gap:16px}
+.sample{grid-row:span 2;height:145px}.snapshot{width:82px;padding:5px;font-size:16px}.sample .card{width:87%;font-size:15px}
+.choices strong{align-self:end;font-size:23px}.choices button>span:last-child{align-self:start;font-size:13px}
+[data-view=quantity] .choices button{display:flex;padding:16px;text-align:center}
+[data-view=quantity] .choices button>*{align-self:center!important}
+#photoPanel{grid-template-columns:1fr}#photoPreview{width:185px}.photoForm{padding:10px 15px}
+#startOver{order:1}header{height:auto}header .brand{order:-1}
+}
+@media print{#studio{display:none!important}}
+
 </style><style id="pageStyle"></style><link rel="icon" type="image/png" sizes="32x32" href="icons/icon-32.png">
 <link rel="apple-touch-icon" sizes="180x180" href="icons/icon-180.png">
 <link rel="manifest" href="site.webmanifest">
 <meta name="theme-color" content="#a43b56">
 <meta name="apple-mobile-web-app-title" content="Querida Cestas">
-</head><body><header><div class="brand"><span class="basket"><img id="brand" alt=""></span>Querida Cestas</div><span id="status" role="status"></span>
+</head><body data-view="home"><div id="studio">
+<div class="brand"><span class="basket"><img id="homeLogo" alt=""></span>Querida Cestas</div>
+<section id="welcome">
+<h1 id="question">O que você quer criar?</h1>
+<div class="choices">
+<button id="leftChoice"><span class="sample"><span class="snapshot">
+<svg viewBox="0 0 160 160" aria-hidden="true">
+<defs><linearGradient id="sky" x2="0" y2="1"><stop stop-color="#baccc7"/><stop offset=".52" stop-color="#ffd1af"/><stop offset="1" stop-color="#df8778"/></linearGradient></defs>
+<path fill="url(#sky)" d="M0 0H160V160H0Z"/><circle cx="104" cy="75" r="24" fill="#fff2ca"/>
+<path fill="#c98070" d="M0 66Q30 65 76 108L160 80V160H0"/>
+<path fill="#925662" d="M0 85Q38 90 67 118Q130 76 160 72V160H0"/>
+<path fill="#59394a" d="M0 103Q80 144 160 98V160H0"/>
+<path d="M29 44q7 -2 11 5q3 -9 10 -9M54 31q6 0 8 4q2 -6 7 -6" fill="none" stroke="#59394a" stroke-width="2"/>
+</svg>♡</span></span><strong>Polaroide</strong><span>Foto com moldura e legenda</span></button>
+<button id="rightChoice"><span class="sample"><span class="card floral"><span class="decor"></span>Com carinho</span></span><strong>Cartão</strong><span>Mensagem personalizada</span></button>
+</div>
+<button class="link" id="backHome" hidden>‹ Voltar ao início</button>
+</section>
+<section id="photos" hidden>
+<button class="link" onclick="screenView('home')">‹ Início</button>
+<h1>Criar polaroide</h1>
+<input hidden type="file" accept="image/*" id="upload">
+<button class="primary" id="choosePhoto">Escolher foto</button>
+<p class="hint">A foto fica só neste dispositivo.</p>
+<div id="photoError" role="alert"></div>
+<div id="photoPanel" hidden>
+<div id="photoStage"><div id="photoPreview"></div></div>
+<div class="photoForm">
+<label for="frameStyle">Modelo</label><select id="frameStyle"><option>Branco clássico</option><option>Rosa com coração</option><option>Creme vintage</option><option>Preto e branco</option></select>
+<label for="photoSize">Tamanho final</label><select id="photoSize"><option value="5,7">Mini · 5 × 7 cm</option><option value="7,9" selected>Tradicional · 7 × 9 cm</option><option value="9,11">Grande · 9 × 11 cm</option><option value="10,12">Extra · 10 × 12 cm</option></select>
+<label for="caption">Legenda opcional</label><input id="caption" maxlength="48" placeholder="Um dia especial">
+<div class="row"><label for="zoomPhoto">Zoom</label><button class="link" id="recenter">Centralizar</button></div>
+<input id="zoomPhoto" type="range" min="100" max="300" value="100">
+<p class="hint">Arraste a foto para ajustar o enquadramento.</p>
+<label for="copies">Cópias em uma folha A4</label><select id="copies"></select>
+<button class="wide primary" id="printPhoto">Imprimir / PDF</button>
+<p class="hint">Use escala de 100% e margens “Nenhuma”. As linhas finas indicam onde cortar.</p>
+</div></div></section></div>
+<header><button id="startOver" onclick="screenView('home')">‹ Início</button><div class="brand"><span class="basket"><img id="brand" alt=""></span>Querida Cestas</div><span id="status" role="status"></span>
 <button onclick="library()" data-icon="folder">Meus modelos</button><button onclick="save()" data-icon="bookmark">Salvar modelo</button><button class="primary" onclick="step(3)" data-icon="print">Imprimir / PDF</button></header>
 <main><aside><nav><button data-step="1" data-icon="pen">Mensagem</button><button data-step="2" data-icon="palette">Estilo</button><button data-step="3" data-icon="print">Impressão</button></nav>
 <section id="s1"><h2>Escreva seu cartão</h2>
@@ -285,6 +368,7 @@ Te amo muito!</textarea>
 <label for="sourceCard">Escolha um cartão</label>
 <select id="sourceCard"></select>
 <button class="wide primary" id="appendCard">+ Adicionar à folha</button>
+<button class="wide" id="editNext">Personalizar outro cartão</button>
 <div class="pair"><div><label for="direction">Orientação</label><select id="direction"><option>Retrato</option><option>Paisagem</option></select></div><div><label for="edge">Margem</label><select id="edge"><option value="5">5 mm</option><option value="0">Sem margem</option><option value="10">1 cm</option></select></div></div>
 <button class="wide" id="arrange">Organizar automaticamente</button>
 <div id="selection"><strong id="selectedName"></strong>
@@ -562,11 +646,22 @@ $('batchOpen').onclick=()=>{
  let saved=[],failed=false
  try{saved=list()}catch{failed=true}
  sources=[{name:'Cartão atual',p:project()},...saved]
- $('sourceCard').replaceChildren(...sources.map(({name,p},i)=>new Option(name+' · '+p.fields.w+' × '+p.fields.h+' cm',i)))
+ const builtins=Object.entries(models).map(([model,name])=>({name,p:{model,fields:{...project().fields,...palette(model)}}}))
+ const menu=$('sourceCard')
+ menu.replaceChildren(new Option('Cartão atual · '+($('recipient').value||models[model]),0))
+ for(const [label,items,offset] of [['Meus modelos',saved,1],['Aplicar ao texto atual',builtins,sources.length]]){
+ if(!items.length)continue
+ const group=document.createElement('optgroup')
+ group.label=label
+ items.forEach(({name,p},i)=>group.append(new Option(name+' · '+p.fields.w+' × '+p.fields.h+' cm',offset+i)))
+ menu.append(group)
+ }
+ sources.push(...builtins)
  dlg.showModal();draw()
  if(failed)error.textContent='Não foi possível ler os modelos salvos.'
 }
 $('exitBatch').onclick=()=>dlg.close()
+$('editNext').onclick=()=>{dlg.close();step(1);$('recipient').focus();$('recipient').select()}
 $('appendCard').onclick=()=>add(sources[$('sourceCard').selectedIndex])
 $('duplicate').onclick=()=>add(cards[selected])
 $('removeCard').onclick=()=>{cards.splice(selected,1);selected=Math.min(selected,cards.length-1);draw()}
@@ -589,4 +684,126 @@ $('batchPrint').onclick=async()=>{
  try{window.print()}finally{sheet.classList.remove('batch');dlg.showModal();fitBoard()}
 }
 })()
+
+let multiple=false
+const left=$('leftChoice'),right=$('rightChoice')
+$('homeLogo').src=logo
+function screenView(view){
+ document.body.dataset.view=view
+ const quantity=view==='quantity'
+ $('photos').hidden=view!=='photo'
+ $('welcome').hidden=view==='photo'
+ $('question').textContent=quantity?'Quantos cartões você quer imprimir?':'O que você quer criar?'
+ $('backHome').hidden=!quantity
+ for(const [el,title,description] of [
+ [left,quantity?'Um cartão':'Polaroide',quantity?'Personalizar e imprimir':'Foto com moldura e legenda'],
+ [right,quantity?'Vários cartões':'Cartão',quantity?'Combinar modelos na mesma folha A4':'Mensagem personalizada']]){
+ el.querySelector('strong').textContent=title
+ el.lastElementChild.textContent=description
+ }
+ if(view==='editor')step(1)
+ window.scrollTo(0,0)
+}
+$('backHome').onclick=()=>screenView('home')
+const shortcut=button('Montar folha A4',()=>$('batchOpen').click(),'primary wide')
+$('s1').prepend(shortcut)
+shortcut.hidden=true
+function startEditor(many){
+ multiple=many
+ shortcut.hidden=!many
+ screenView('editor')
+ if(many)$('batchOpen').click()
+}
+left.onclick=()=>document.body.dataset.view==='quantity'?startEditor(false):screenView('photo')
+right.onclick=()=>document.body.dataset.view==='quantity'?startEditor(true):screenView('quantity')
+
+const preview=$('photoPreview'),filePicker=$('upload')
+let photo,panX=.5,panY=.5,dragPhoto
+function photoLayout(){
+ const [w,h]=$('photoSize').value.split(',').map(Number)
+ const cols=Math.floor(20/w),rows=Math.floor(28.7/h)
+ return {w,h,cols,rows}
+}
+function cropInfo(){
+ const ratio=photo.naturalWidth/photo.naturalHeight,z=+$('zoomPhoto').value/100
+ return [Math.max(1,ratio)*z,Math.max(1,1/ratio)*z]
+}
+function positionPhoto(){
+ const image=preview.querySelector('img'),[x,y]=cropInfo()
+ Object.assign(image.style,{width:x*100+'%',height:y*100+'%',left:(1-x)*panX*100+'%',top:(1-y)*panY*100+'%'})
+}
+function updatePhoto(){
+ if(!photo)return
+ const {w,h,cols,rows}=photoLayout(),style=$('frameStyle').selectedIndex
+ const caption=$('caption').value.trim()+(style===1?' ♥':'')
+ const frame=preview.firstElementChild
+ frame.className='instant frame'+style
+ frame.style.aspectRatio=w+'/'+h
+ const note=preview.querySelector('.note')
+ note.textContent=caption
+ note.style.fontSize=Math.min(7,Math.max(2.8,160/Math.max(1,caption.length)))+'cqw'
+ for(let i=0;i<14&&(note.scrollHeight>note.clientHeight||note.scrollWidth>note.clientWidth);i++)note.style.fontSize=parseFloat(note.style.fontSize)*.9+'cqw'
+ if($('copies').length!==cols*rows){
+ const n=Math.min(+$('copies').value||1,cols*rows)
+ $('copies').replaceChildren(...Array.from({length:cols*rows},(_,i)=>new Option(i+1,i+1)))
+ $('copies').value=n
+ }
+ positionPhoto()
+}
+function centerPhoto(){panX=panY=.5;$('zoomPhoto').value=100;updatePhoto()}
+$('choosePhoto').onclick=()=>filePicker.click()
+filePicker.onchange=async()=>{
+ const file=filePicker.files[0]
+ if(!file)return
+ filePicker.value=''
+ const img=new Image()
+ img.src=URL.createObjectURL(file)
+ $('choosePhoto').disabled=true
+ try{
+ await img.decode()
+ if(!img.naturalWidth||!img.naturalHeight)throw Error()
+ if(photo)URL.revokeObjectURL(photo.src)
+ photo=img
+ $('photoError').textContent=''
+ $('choosePhoto').textContent='Trocar foto'
+ $('photoPanel').hidden=false
+ preview.innerHTML='<div class="instant"><div class="crop"></div><div class="note"></div></div>'
+ preview.querySelector('.crop').append(photo)
+ centerPhoto()
+ }catch{
+ URL.revokeObjectURL(img.src)
+ $('photoError').textContent='Não foi possível abrir a foto. Tente um arquivo JPG ou PNG.'
+ }finally{$('choosePhoto').disabled=false}
+}
+for(const id of ['caption','zoomPhoto','frameStyle','photoSize'])$(id).oninput=updatePhoto
+$('recenter').onclick=centerPhoto
+preview.onpointerdown=e=>{
+ if(!e.target.closest('.crop'))return
+ preview.setPointerCapture(e.pointerId)
+ dragPhoto={x:e.clientX,y:e.clientY,u:panX,v:panY,width:e.target.clientWidth}
+}
+preview.onlostpointercapture=()=>dragPhoto=null
+preview.onpointermove=e=>{
+ if(!dragPhoto)return
+ const [x,y]=cropInfo(),d=dragPhoto
+ const offset=(value,dist,factor)=>factor<=1?.5:Math.min(1,Math.max(0,value-dist/(d.width*(factor-1))))
+ panX=offset(d.u,e.clientX-d.x,x)
+ panY=offset(d.v,e.clientY-d.y,y)
+ positionPhoto()
+}
+$('printPhoto').onclick=async()=>{
+ const {w,h,cols}=photoLayout(),n=+$('copies').value
+ const sheet=$('printSheet')
+ $('pageStyle').textContent='@page{size:A4 portrait;margin:0}'
+ sheet.style.width='21cm';sheet.style.height='29.7cm'
+ sheet.replaceChildren()
+ for(let i=0;i<n;i++){
+ const item=preview.firstElementChild.cloneNode(true)
+ Object.assign(item.style,{position:'absolute',width:w+'cm',height:h+'cm',left:(.5+i%cols*w)+'cm',top:(.5+Math.floor(i/cols)*h)+'cm'})
+ sheet.append(item)
+ }
+ await Promise.all([...sheet.querySelectorAll('img')].map(img=>img.decode()))
+ window.print()
+}
+
 </script></body></html>

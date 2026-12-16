@@ -1,0 +1,45 @@
+
+[hidden]{display:none!important}
+body[data-view]:not([data-view=editor])>header,body[data-view]:not([data-view=editor])>main,body[data-view=editor] #studio{display:none}
+#studio{text-align:center;min-height:100dvh;padding:5vh 18px;background:radial-gradient(ellipse at 50% 0,#fffdfa,#faecea)}
+#studio .brand{justify-content:center}
+#studio h1{font:normal clamp(29px,4vw,46px) Georgia;letter-spacing:-1.2px;margin:7vh 0 5vh}
+.choices{display:grid;grid-template-columns:1fr 1fr;gap:24px;max-width:740px;margin:auto}
+.choices button{display:flex;flex-direction:column;padding:12px 12px 26px;box-shadow:0 10px 32px #81403c0e;border-radius:22px;font-weight:400}
+.choices button:hover{transform:translateY(-5px);border-color:var(--rose)}
+.choices strong{font:28px Georgia;color:var(--rose);margin-top:10px}
+.sample{width:100%;height:230px;background:#f6e1dc;border-radius:14px;display:grid;place-items:center;overflow:hidden}
+#rightChoice .sample{background:#f1e8dc}
+.snapshot{display:block;width:136px;padding:9px 9px 2px;background:white;color:#a43b56;font-size:24px;transform:rotate(-8deg);box-shadow:0 8px 20px #65312633}
+.snapshot svg{display:block;width:100%}
+.sample .card{width:68%;aspect-ratio:10/7;transform:rotate(6deg);font:27px Caligrafia;color:#923749}
+[data-view=quantity] .choices button:first-child .sample{display:none}
+[data-view=quantity] .choices button:last-child .sample{display:none}
+[data-view=quantity] .choices button{padding:32px 12px}
+#backHome{margin-top:24px}
+#photos h1{margin:10px 0 18px;font-size:32px}
+#photoPanel{display:grid;max-width:880px;margin:22px auto;grid-template-columns:1.2fr 1fr;background:white;overflow:hidden;border-radius:20px;border:1px solid var(--line)}
+.photoForm{text-align:left;padding:12px 26px}
+#photoStage{display:grid;place-items:center;background:#eadbd5;min-width:0;padding:22px}
+#photoPreview{width:min(100%,325px);box-shadow:0 10px 22px #613c3433}
+.instant{container-type:inline-size;position:relative;overflow:hidden;background:white;color:#513932}
+.crop{position:absolute;inset:5cqw 5cqw auto;height:90cqw;overflow:hidden;touch-action:none;cursor:grab}
+.crop img{position:absolute;pointer-events:none;user-select:none;max-width:none}
+.note{position:absolute;inset:96cqw 4cqw 1cqw;display:grid;place-items:center;text-align:center;overflow-wrap:anywhere;font:italic 6cqw/1.07 Georgia}
+.frame1{background:#ffdae2;color:#92314f}
+.frame2{background:#f8e9cd}.frame2 img{filter:sepia(.48)}
+.frame3{background:#242023;color:white}.frame3 img{filter:grayscale(1)}
+#photoError{color:var(--rose)}
+#printSheet .instant{outline:.12mm solid #aaa;outline-offset:-.12mm}
+@media(max-width:700px){
+#studio{padding:20px 16px}#studio h1{margin:28px 0}.choices{grid-template-columns:1fr;gap:14px}
+.choices button{display:grid;grid-template-columns:40% 1fr;grid-template-rows:1fr 1fr;padding:10px;text-align:left;column-gap:16px}
+.sample{grid-row:span 2;height:145px}.snapshot{width:82px;padding:5px;font-size:16px}.sample .card{width:87%;font-size:15px}
+.choices strong{align-self:end;font-size:23px}.choices button>span:last-child{align-self:start;font-size:13px}
+[data-view=quantity] .choices button{display:flex;padding:16px;text-align:center}
+[data-view=quantity] .choices button>*{align-self:center!important}
+#photoPanel{grid-template-columns:1fr}#photoPreview{width:185px}.photoForm{padding:10px 15px}
+#startOver{order:1}header{height:auto}header .brand{order:-1}
+}
+@media print{#studio{display:none!important}}
+

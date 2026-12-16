@@ -113,11 +113,22 @@ $('batchOpen').onclick=()=>{
  let saved=[],failed=false
  try{saved=list()}catch{failed=true}
  sources=[{name:'Cartão atual',p:project()},...saved]
- $('sourceCard').replaceChildren(...sources.map(({name,p},i)=>new Option(name+' · '+p.fields.w+' × '+p.fields.h+' cm',i)))
+ const builtins=Object.entries(models).map(([model,name])=>({name,p:{model,fields:{...project().fields,...palette(model)}}}))
+ const menu=$('sourceCard')
+ menu.replaceChildren(new Option('Cartão atual · '+($('recipient').value||models[model]),0))
+ for(const [label,items,offset] of [['Meus modelos',saved,1],['Aplicar ao texto atual',builtins,sources.length]]){
+ if(!items.length)continue
+ const group=document.createElement('optgroup')
+ group.label=label
+ items.forEach(({name,p},i)=>group.append(new Option(name+' · '+p.fields.w+' × '+p.fields.h+' cm',offset+i)))
+ menu.append(group)
+ }
+ sources.push(...builtins)
  dlg.showModal();draw()
  if(failed)error.textContent='Não foi possível ler os modelos salvos.'
 }
 $('exitBatch').onclick=()=>dlg.close()
+$('editNext').onclick=()=>{dlg.close();step(1);$('recipient').focus();$('recipient').select()}
 $('appendCard').onclick=()=>add(sources[$('sourceCard').selectedIndex])
 $('duplicate').onclick=()=>add(cards[selected])
 $('removeCard').onclick=()=>{cards.splice(selected,1);selected=Math.min(selected,cards.length-1);draw()}

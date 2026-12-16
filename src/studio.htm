@@ -1,0 +1,38 @@
+<div id="studio">
+<div class="brand"><span class="basket"><img id="homeLogo" alt=""></span>Querida Cestas</div>
+<section id="welcome">
+<h1 id="question">O que você quer criar?</h1>
+<div class="choices">
+<button id="leftChoice"><span class="sample"><span class="snapshot">
+<svg viewBox="0 0 160 160" aria-hidden="true">
+<defs><linearGradient id="sky" x2="0" y2="1"><stop stop-color="#baccc7"/><stop offset=".52" stop-color="#ffd1af"/><stop offset="1" stop-color="#df8778"/></linearGradient></defs>
+<path fill="url(#sky)" d="M0 0H160V160H0Z"/><circle cx="104" cy="75" r="24" fill="#fff2ca"/>
+<path fill="#c98070" d="M0 66Q30 65 76 108L160 80V160H0"/>
+<path fill="#925662" d="M0 85Q38 90 67 118Q130 76 160 72V160H0"/>
+<path fill="#59394a" d="M0 103Q80 144 160 98V160H0"/>
+<path d="M29 44q7 -2 11 5q3 -9 10 -9M54 31q6 0 8 4q2 -6 7 -6" fill="none" stroke="#59394a" stroke-width="2"/>
+</svg>♡</span></span><strong>Polaroide</strong><span>Foto com moldura e legenda</span></button>
+<button id="rightChoice"><span class="sample"><span class="card floral"><span class="decor"></span>Com carinho</span></span><strong>Cartão</strong><span>Mensagem personalizada</span></button>
+</div>
+<button class="link" id="backHome" hidden>‹ Voltar ao início</button>
+</section>
+<section id="photos" hidden>
+<button class="link" onclick="screenView('home')">‹ Início</button>
+<h1>Criar polaroide</h1>
+<input hidden type="file" accept="image/*" id="upload">
+<button class="primary" id="choosePhoto">Escolher foto</button>
+<p class="hint">A foto fica só neste dispositivo.</p>
+<div id="photoError" role="alert"></div>
+<div id="photoPanel" hidden>
+<div id="photoStage"><div id="photoPreview"></div></div>
+<div class="photoForm">
+<label for="frameStyle">Modelo</label><select id="frameStyle"><option>Branco clássico</option><option>Rosa com coração</option><option>Creme vintage</option><option>Preto e branco</option></select>
+<label for="photoSize">Tamanho final</label><select id="photoSize"><option value="5,7">Mini · 5 × 7 cm</option><option value="7,9" selected>Tradicional · 7 × 9 cm</option><option value="9,11">Grande · 9 × 11 cm</option><option value="10,12">Extra · 10 × 12 cm</option></select>
+<label for="caption">Legenda opcional</label><input id="caption" maxlength="48" placeholder="Um dia especial">
+<div class="row"><label for="zoomPhoto">Zoom</label><button class="link" id="recenter">Centralizar</button></div>
+<input id="zoomPhoto" type="range" min="100" max="300" value="100">
+<p class="hint">Arraste a foto para ajustar o enquadramento.</p>
+<label for="copies">Cópias em uma folha A4</label><select id="copies"></select>
+<button class="wide primary" id="printPhoto">Imprimir / PDF</button>
+<p class="hint">Use escala de 100% e margens “Nenhuma”. As linhas finas indicam onde cortar.</p>
+</div></div></section></div>
